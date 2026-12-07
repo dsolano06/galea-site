@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galea — Su bodega, fuera de Excel</title>
+<meta name="description" content="Sistemas de gestión para empresas con bodega en Costa Rica. Medimos el costo del proceso actual antes de proponer un sistema. Diagnóstico en sitio sin costo.">
+<meta name="theme-color" content="#07132A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Galea — Su bodega, fuera de Excel">
+<meta property="og:description" content="Medimos el costo real de su operación antes de proponer software. Diagnóstico en sitio sin costo para empresas con bodega en Costa Rica.">
+<meta property="og:locale" content="es_CR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307132A'/%3E%3Cpath d='M32 12l14 6v12c0 10-6 17-14 22-8-5-14-12-14-22V18z' fill='none' stroke='%23C08A4A' stroke-width='3'/%3E%3Cpath d='M32 24v14M26 31h12' stroke='%23E0B062' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#07132A;
+    --ink-2:#0B1E3D;
+    --blue:#0E2C55;
+    --bronze:#C08A4A;
+    --amber:#E0B062;
+    --paper:#F4F1EA;
+    --muted:#A9B4C6;
+    --ok:#7FB08C;
+    --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--ink);color:var(--paper);
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.2;letter-spacing:.01em}
+  a{color:var(--amber)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);font-weight:600;margin:0 0 18px}
+  section{padding:78px 0;border-top:1px solid rgba(255,255,255,.06)}
+  h2.sec{font-size:clamp(1.5rem,3.3vw,2.25rem);margin:0 0 12px;max-width:26ch}
+  p.sub{color:var(--muted);margin:0 0 38px;max-width:60ch}
+
+  /* header */
+  header{position:sticky;top:0;z-index:40;background:rgba(7,19,42,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(192,138,74,.18)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--paper)}
+  .brand svg{width:30px;height:30px;flex:none}
+  .brand span{font-family:Cinzel,serif;font-size:1.18rem;letter-spacing:.16em}
+  .nav-links{display:flex;gap:24px;align-items:center}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.86rem;letter-spacing:.04em;transition:color .18s}
+  .nav-links a:hover{color:var(--paper)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:2px;
+    text-decoration:none;font-weight:600;font-size:.95rem;letter-spacing:.02em;border:1px solid var(--bronze);
+    transition:transform .15s,background .2s,color .2s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-gold{background:linear-gradient(180deg,var(--amber),var(--bronze));color:#1A1206;border-color:transparent;box-shadow:0 10px 26px -12px rgba(224,176,98,.75)}
+  .btn-ghost{color:var(--paper);border-color:rgba(255,255,255,.24)}
+  .btn-ghost:hover{background:rgba(255,255,255,.05)}
+  .nav .btn{padding:10px 18px;font-size:.82rem;color:#1A1206}
+
+  /* hero */
+  .hero{position:relative;padding:94px 0 86px;border-top:0;
+    background:radial-gradient(900px 460px at 78% -12%, rgba(192,138,74,.16), transparent 62%),
+               radial-gradient(680px 420px at 8% 8%, rgba(14,44,85,.85), transparent 66%)}
+  .hero h1{font-size:clamp(2.1rem,5.6vw,3.9rem);margin:0 0 22px;max-width:18ch}
+  .hero h1 em{font-style:normal;color:var(--amber)}
+  .hero p.lead{font-size:clamp(1.02rem,2.1vw,1.2rem);color:#CFD7E4;max-width:54ch;margin:0 0 32px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .hero-note{margin-top:20px;font-size:.86rem;color:var(--muted)}
+
+  /* pains */
+  .pains{list-style:none;padding:0;margin:0}
+  .pains li{padding:17px 0 17px 34px;border-bottom:1px solid rgba(255,255,255,.07);position:relative;color:#DDE3EC}
+  .pains li::before{content:"";position:absolute;left:2px;top:26px;width:9px;height:9px;border:1px solid var(--bronze);transform:rotate(45deg)}
+  .pains li:last-child{border-bottom:0}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:20px}
+  .card{background:linear-gradient(180deg,rgba(14,44,85,.62),rgba(11,30,61,.3));border:1px solid rgba(192,138,74,.2);
+    border-radius:3px;padding:28px 24px}
+  .card .num{font-family:Cinzel,serif;font-size:.8rem;letter-spacing:.2em;color:var(--bronze);display:block;margin-bottom:14px}
+  .card h3{font-size:1.12rem;margin:0 0 12px}
+  .card p{margin:0;color:#C3CCDA;font-size:.95rem}
+  .tag{display:inline-block;margin-top:16px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--amber);border:1px solid rgba(224,176,98,.4);padding:5px 10px;border-radius:2px}
+
+  /* work */
+  .work-card{background:linear-gradient(180deg,rgba(14,44,85,.7),rgba(11,30,61,.35));border:1px solid rgba(192,138,74,.32);
+    border-radius:3px;padding:32px 30px;position:relative;overflow:hidden}
+  .work-card::after{content:"";position:absolute;top:0;left:0;width:3px;height:100%;
+    background:linear-gradient(180deg,var(--amber),var(--bronze))}
+  .work-head{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .badge{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.18);color:var(--muted)}
+  .badge.live{color:#0F1D10;background:var(--ok);border-color:transparent;font-weight:600}
+  .work-card h3{font-size:clamp(1.2rem,2.6vw,1.55rem);margin:0 0 6px}
+  .work-client{color:var(--bronze);font-size:.86rem;letter-spacing:.06em;margin:0 0 18px;text-transform:uppercase}
+  .work-card > p{color:#C3CCDA;margin:0 0 20px;max-width:62ch}
+  .work-list{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+  .work-list li{position:relative;padding-left:26px;color:#DDE3EC;font-size:.94rem}
+  .work-list li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;
+    border:1px solid var(--amber);transform:rotate(45deg)}
+  .work-meta{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.09);padding-top:18px}
+  .work-meta span{font-size:.76rem;color:var(--muted);border:1px solid rgba(255,255,255,.12);padding:5px 10px;border-radius:2px}
+
+  .delivered-title{font-size:1.05rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);
+    margin:52px 0 20px;font-family:Inter,sans-serif;font-weight:600}
+  .delivered{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+  .delivered li{background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.08);border-radius:3px;padding:22px 20px}
+  .delivered .check{display:inline-flex;align-items:center;gap:7px;color:var(--ok);font-size:.74rem;
+    letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+  .delivered .check svg{width:14px;height:14px}
+  .delivered strong{display:block;font-family:Cinzel,serif;font-weight:600;font-size:1rem;margin-bottom:6px}
+  .delivered span.desc{color:var(--muted);font-size:.9rem}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;counter-reset:s}
+  .step{border-left:1px solid rgba(192,138,74,.25);padding:0 24px 0 20px}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:Cinzel,serif;color:var(--bronze);
+    font-size:1.5rem;display:block;margin-bottom:10px}
+  .step h3{font-size:1rem;margin:0 0 8px}
+  .step p{margin:0;color:var(--muted);font-size:.9rem}
+
+  /* who */
+  .who ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  .who li{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;background:rgba(255,255,255,.025);
+    border:1px solid rgba(255,255,255,.07);border-radius:3px}
+  .who li svg{width:20px;height:20px;flex:none;margin-top:3px;color:var(--bronze)}
+  .who strong{display:block;font-weight:600;margin-bottom:3px}
+  .who span{color:var(--muted);font-size:.92rem}
+
+  /* trust */
+  .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+  .trust-item h3{font-size:1rem;margin:0 0 8px;color:var(--amber)}
+  .trust-item p{margin:0;color:var(--muted);font-size:.93rem}
+
+  /* cta */
+  .cta{text-align:center;padding:92px 0;border-top:1px solid rgba(192,138,74,.25);
+    background:radial-gradient(760px 380px at 50% 0%, rgba(192,138,74,.15), transparent 66%),var(--ink-2)}
+  .cta h2{font-size:clamp(1.7rem,4vw,2.6rem);margin:0 0 16px}
+  .cta p{color:#C3CCDA;max-width:50ch;margin:0 auto 30px}
+  .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .cta small{display:block;margin-top:22px;color:var(--muted);font-size:.83rem}
+  .cta small a{color:var(--amber);text-decoration:none}
+
+  footer{border-top:1px solid rgba(255,255,255,.08);padding:34px 0 44px;color:var(--muted);font-size:.85rem}
+  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  .foot a{color:var(--muted);text-decoration:none}
+  .foot a:hover{color:var(--amber)}
+
+  .mobile-bar{display:none}
+  @media(max-width:760px){
+    body{font-size:16px;padding-bottom:74px}
+    .nav-links a:not(.btn){display:none}
+    section{padding:58px 0}
+    .hero{padding:64px 0 60px}
+    .step{border-left:0;padding-left:0;border-top:1px solid rgba(192,138,74,.25);padding-top:16px}
+    .steps{gap:22px}
+    .work-card{padding:26px 20px}
+    .mobile-bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;
+      background:rgba(7,19,42,.96);backdrop-filter:blur(10px);border-top:1px solid rgba(192,138,74,.3);
+        padding:10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom));gap:10px;align-items:center}
+    .mobile-bar .btn{flex:1;padding:13px 12px;font-size:.88rem}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Galea, inicio">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 8l16 7v14c0 12-7 20-16 26-9-6-16-14-16-26V15z" fill="none" stroke="#C08A4A" stroke-width="2.6"/>
+        <path d="M32 22v16M24 30h16" stroke="#E0B062" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span>GALEA</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#problema">El problema</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#contacto" class="btn btn-gold">Agendar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Sistemas de gestión · Costa Rica</p>
+      <h1>Su bodega, <em>fuera de Excel.</em></h1>
+      <p class="lead">
+        Antes de proponerle un sistema, mido cuánto tiempo y cuánto dinero se están yendo
+        en el proceso actual. Si el número no justifica el cambio, se lo digo y no se vende nada.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" data-wa href="#contacto">Agendar el diagnóstico</a>
+        <a class="btn btn-ghost" href="#trabajos">Ver trabajos</a>
+      </div>
+      <p class="hero-note">Diagnóstico en sitio sin costo, con alcance definido. Después, precio fijo por escrito.</p>
+    </div>
+  </section>
+
+  <section class="problem" id="problema">
+    <div class="wrap">
+      <p class="eyebrow">El punto de partida</p>
+      <h2 class="sec">Si su operación vive en Excel, esto le va a sonar.</h2>
+      <p class="sub">No es falta de esfuerzo. Es que la información se sostiene en la memoria de una persona y no en un sistema que la proteja.</p>
+      <ul class="pains">
+        <li>El inventario está en hojas de cálculo que solo una persona entiende.</li>
+        <li>Los productos tienen nombres duplicados, mal escritos o sin código.</li>
+        <li>Las listas de trabajo se arman a mano todos los días.</li>
+        <li>Nadie sabe cuánto inventario muerto hay hasta que hace falta espacio.</li>
+        <li>Cuando se va la persona que sabía, se va el sistema.</li>
+        <li>Y el que cierra la bodega a las once de la noche es siempre el mismo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="trabajos">
+    <div class="wrap">
+      <p class="eyebrow">Trabajos</p>
+      <h2 class="sec">Qué está en marcha y qué ya está entregado.</h2>
+      <p class="sub">Sin portafolio inflado: un proyecto activo con su estado real, y las piezas que ya están funcionando dentro de él.</p>
+
+      <article class="work-card">
+        <div class="work-head">
+          <span class="badge live">En proceso</span>
+          <span class="badge">Piloto</span>
+          <span class="badge">Versión 1.1.2</span>
+        </div>
+        <h3>Sistema de gestión · Ingeniería CIPESA</h3>
+        <p class="work-client">Instalaciones electromecánicas · Costa Rica</p>
+        <p>
+          Sistema propio para administrar catálogo, bodega y proyectos, construido sobre la
+          operación real del cliente y no sobre una plantilla. Hoy está en uso piloto con su
+          equipo, con correcciones semanales sobre retroalimentación.
+        </p>
+        <ul class="work-list">
+          <li>Catálogo único de artículos: código sugerido, familias y subfamilias, proveedores y cola de mapeo para limpiar los datos heredados.</li>
+          <li>Existencias por ubicación, movimientos, cargas iniciales y bajas.</li>
+          <li>Solicitudes, órdenes de compra, despachos y entregas con autorizaciones y temporales.</li>
+          <li>Usuarios con roles, control de sesiones, restablecimiento seguro de contraseña y avisos por Telegram.</li>
+          <li>Módulo de proyectos.</li>
+        </ul>
+        <div class="work-meta">
+          <span>Kotlin + Spring Boot</span>
+          <span>React + PostgreSQL</span>
+          <span>Autoalojado en servidor propio</span>
+          <span>4 versiones publicadas · nov–dic 2026</span>
+        </div>
+      </article>
+
+      <h3 class="delivered-title">Entregado y en uso</h3>
+      <ul class="delivered">
+        <li>
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Entregado</span>
+          <strong>Catálogo y limpieza de datos</strong>
+          <span class="desc">Artículos con código sugerido, jerarquía de familias y una cola de mapeo para resolver los nombres duplicados y mal escritos que venían del Excel.</span>
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Entregado</span>
+          <strong>Control de existencias</strong>
+          <span class="desc">Existencias por ubicación, historial de movimientos, cargas iniciales y bajas, con trazabilidad de quién movió qué y cuándo.</span>
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Entregado</span>
+          <strong>Solicitudes, compras y despachos</strong>
+          <span class="desc">Del pedido interno a la orden de compra, y de ahí al despacho y la entrega, con autorizaciones y personal temporal.</span>
+        </li>
+        <li>
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Entregado</span>
+          <strong>Accesos y avisos</strong>
+          <span class="desc">Usuarios con roles, sesiones controladas, restablecimiento seguro de contraseña y notificaciones operativas por Telegram.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="offer" id="diagnostico">
+    <div class="wrap">
+      <p class="eyebrow">La oferta</p>
+      <h2 class="sec">Primero se mide. Después se construye.</h2>
+      <p class="sub">Un sistema no arregla un proceso que nadie midió: lo automatiza con sus mismos errores.</p>
+      <div class="cards">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>Diagnóstico en sitio</h3>
+          <p>Un día completo en su bodega, con su gente. Se recorre el flujo real —recepción, almacenaje, consolidación y despacho—, se cuentan los pasos manuales, se muestrea la calidad de los datos y se identifica el inventario sin movimiento.</p>
+          <span class="tag">Sin costo</span>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>Informe y propuesta</h3>
+          <p>Un documento de dos a tres páginas con tres oportunidades concretas, el costo actual medido y una propuesta de precio fijo. Sin sorpresas y sin letra pequeña.</p>
+          <span class="tag">Por escrito</span>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>Implementación</h3>
+          <p>El sistema se adapta a su proceso, no al revés. Alcance, entregables y fechas acordados antes de escribir la primera línea, con acompañamiento y soporte.</p>
+          <span class="tag">Precio fijo</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="trabajo">
+    <div class="wrap">
+      <p class="eyebrow">Cómo trabajo</p>
+      <h2 class="sec">Cuatro pasos, sin enredos.</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>Conversación</h3>
+          <p>Veinte minutos para entender el negocio y confirmar si el diagnóstico tiene sentido.</p>
+        </div>
+        <div class="step">
+          <h3>Día en sitio</h3>
+          <p>Se observa el proceso tal como ocurre, se hacen preguntas y se toman números.</p>
+        </div>
+        <div class="step">
+          <h3>Informe</h3>
+          <p>Tres oportunidades priorizadas, con el costo actual medido y el precio fijo del cambio.</p>
+        </div>
+        <div class="step">
+          <h3>Decisión</h3>
+          <p>Se aprueba y se construye, o se deja hasta ahí. Sin presión y sin compromiso.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="who">
+    <div class="wrap">
+      <p class="eyebrow">Para quién</p>
+      <h2 class="sec">Empresas con bodega y proceso manual.</h2>
+      <ul>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 17l9 4 9-4"/></svg>
+          <div><strong>Courier y box forwarding</strong><span>Recepción de paquetes, consolidación y despacho con inventario en Excel.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>
+          <div><strong>Ferreterías y distribuidores de materiales</strong><span>Miles de códigos, precios que cambian y stock que no cuadra.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+          <div><strong>Retail y distribución</strong><span>Electrónica, ropa y consumo: ventas, inventario y reposición en un solo lugar.</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Compromisos</p>
+      <h2 class="sec">Lo que puede dar por hecho.</h2>
+      <div class="trust">
+        <div class="trust-item">
+          <h3>Alcance y precio por escrito</h3>
+          <p>Entregables, fechas y responsabilidades definidos antes de empezar. Los cambios se conversan, no se improvisan.</p>
+        </div>
+        <div class="trust-item">
+          <h3>Si no conviene, se dice</h3>
+          <p>Si las horas y el dinero que se pierden no justifican el cambio, el diagnóstico lo va a mostrar y no se propone nada.</p>
+        </div>
+        <div class="trust-item">
+          <h3>Hecho a la medida del proceso</h3>
+          <p>El sistema se adapta a cómo trabaja su gente. No obliga a la bodega a trabajar como el software.</p>
+        </div>
+        <div class="trust-item">
+          <h3>Acompañamiento local</h3>
+          <p>Desarrollo y soporte desde Costa Rica, con tiempos de respuesta acordados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contacto">
+    <div class="wrap">
+      <p class="eyebrow" style="text-align:center">Contacto</p>
+      <h2>Empecemos por medir.</h2>
+      <p>Escriba y coordinamos la conversación de veinte minutos. Si el diagnóstico aplica, se agenda el día en sitio.</p>
+      <div class="cta-actions">
+        <a class="btn btn-gold" data-wa href="#">Escribir por WhatsApp</a>
+        <a class="btn btn-ghost" data-mail href="#">Enviar un correo</a>
+      </div>
+      <small>Galea · Costa Rica · <a data-wa href="#">WhatsApp</a> · <a data-mail href="#">Correo</a></small>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Galea. Todos los derechos reservados.</span>
+    <span><a data-mail href="#">Contacto</a></span>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-gold" data-wa href="#">WhatsApp</a>
+  <a class="btn btn-ghost" data-mail href="#">Correo</a>
+</div>
+
+<script>
+  // ==================================================================
+  // DATOS DE CONTACTO — este es el único bloque que hay que editar.
+  // whatsapp: solo dígitos, con código de país (ej. "50686054893")
+  // email:    correo donde caen las solicitudes
+  // ==================================================================
+  const CONTACTO = {
+    whatsapp: "50686054893",
+    email: "dsolano06@protonmail.com",
+    mensaje: "Hola, quiero agendar la conversación de 20 minutos sobre el diagnóstico para mi bodega.\n\n" +
+             "Nombre:\n" +
+             "Empresa:\n" +
+             "Tipo de operación (courier, ferretería, retail, otro):\n" +
+             "Cantidad aproximada de artículos en inventario:\n" +
+             "Mejor día y hora para llamar:"
+  };
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const waHref = "https://wa.me/" + CONTACTO.whatsapp + "?text=" + encodeURIComponent(CONTACTO.mensaje);
+  const mailSubject = "Solicitud de diagnóstico — Galea";
+  const mailBody =
+    "Hola,\n\nQuiero agendar la conversación de 20 minutos sobre el diagnóstico para mi bodega.\n\n" +
+    "Nombre:\n" +
+    "Empresa:\n" +
+    "Tipo de operación (courier, ferretería, retail, otro):\n" +
+    "Cantidad aproximada de artículos en inventario:\n" +
+    "Mejor día y hora para llamar:\n\n" +
+    "Gracias.";
+  const mailHref = "mailto:" + CONTACTO.email + "?subject=" + encodeURIComponent(mailSubject) +
+                   "&body=" + encodeURIComponent(mailBody);
+
+  document.querySelectorAll("[data-wa]").forEach(function (a) {
+    a.href = waHref; a.target = "_blank"; a.rel = "noopener";
+  });
+  document.querySelectorAll("[data-mail]").forEach(function (a) { a.href = mailHref; });
+</script>
+</body>
+</html>
